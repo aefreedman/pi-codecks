@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 export const CODECKS_TOOL_LOADING_MODE_ENV = "PI_CODECKS_TOOL_LOADING_MODE";
 export const CODECKS_TOOL_SEARCH_NAME = "codecks_tool_search";
 export const CODECKS_PROFILE_SELECT_NAME = "codecks_profile_select";
-export const BALANCED_ACTIVE_CODECKS_TOOL_NAMES = ["codecks_card_get", "codecks_card_search"] as const;
+export const BALANCED_ACTIVE_CODECKS_TOOL_NAMES = ["codecks_card_get", "codecks_card_search", "codecks_card_list_resolvables"] as const;
 export const MAX_CODECKS_TOOL_SEARCH_RESULTS = 4;
 
 export type CodecksToolLoadingMode = "balanced" | "loader-only" | "all-active";

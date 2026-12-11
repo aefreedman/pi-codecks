@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { Type } from "typebox";
 import { CODECKS_EXPORTS, DEFAULT_CODECKS_EXPORTS, ENABLE_DEBUG_TOOLS } from "./src/pi/tool-metadata";
 import { getCodecksToolDefinition } from "./src/pi/tool-catalog";
-import { registerCodecksTool } from "./src/pi/register-tools";
+import { codecksNamespace, registerCodecksTool } from "./src/pi/register-tools";
 import { registerNameCodecks } from "./src/pi/name-codecks";
 import { renderCodecksCall, renderCodecksResult } from "./src/codecks-renderers";
 import { CodecksProfileSession, isProfileConfigured } from "./src/codecks-profile-session";
@@ -103,6 +103,7 @@ export default function codecksTools(pi: ExtensionAPI) {
 
   pi.registerTool({
     name: CODECKS_PROFILE_SELECT_NAME,
+    namespace: codecksNamespace,
     defaultActive: !initiallyInactive.has(CODECKS_PROFILE_SELECT_NAME),
     label: "Codecks Profile Select",
     description: "Select an already configured ORG or PERSONAL Codecks credential for this task or session. Safety: PERSONAL requires explicit user intent; this never authorizes tracker writes or edits environment configuration.",
@@ -122,6 +123,7 @@ export default function codecksTools(pi: ExtensionAPI) {
 
   pi.registerTool({
     name: CODECKS_TOOL_SEARCH_NAME,
+    namespace: codecksNamespace,
     defaultActive: mode !== "all-active",
     label: "Codecks Tool Search",
     description: "Search and enable the smallest sufficient Codecks capability, including profile selection when the user explicitly requests PERSONAL, card retrieval and updates, bulk/effort workflows, milestones, Runs and velocity, conversation threads, or explicit raw fallbacks.",

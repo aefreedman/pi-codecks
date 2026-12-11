@@ -4,7 +4,7 @@ Pi tools, skills, and prompts for Codecks workflows.
 
 This package provides a Pi-native registration layer around Codecks card, comment, review, blocker, resolvable, priority, effort, attachment, and inbox-style workflows. It is intended for users who already have a Codecks account and want Pi agents to interact with Codecks through explicit tools rather than ad hoc shell scripts.
 
-Dynamic tool loading uses current Pi extension and active-session provenance APIs. This release targets Pi 1.5.0 and requires Node.js 22.19.0 or newer. Package-specific `codecks_tool_search` discovery remains unchanged; native discovery migration is not included.
+Dynamic tool loading uses current Pi extension and active-session provenance APIs. This release targets Pi 1.10.0 and requires Node.js 22.19.0 or newer.
 
 ## Features
 
@@ -68,14 +68,15 @@ By default, the package initially exposes only:
 - `codecks_tool_search`
 - `codecks_card_get`
 - `codecks_card_search`
+- `codecks_card_list_resolvables`
 
-Use `codecks_tool_search` when another registered Codecks capability is needed. Search is deterministic, enables at most four tools, defaults to the smallest sufficient capability, and may return only reviewed discovery/action pairs for effort application or existing-thread follow-up. Activation is additive, so built-in and foreign-extension tools remain active. Successfully enabled tools remain available on the following request. Pi owns active-tool persistence across startup, reload, resume, fork, and tree navigation, including explicit removals. Mode-specific registration defaults apply only when the user/session has not selected tools; explicit `--tools` and `--no-tools` selections are preserved. A normal new session uses the configured defaults.
+In codemode, use `api("codecks")` to inspect the available tools. Use `codecks_tool_search` when another registered Codecks capability is needed. Search is deterministic, enables at most four tools, defaults to the smallest sufficient capability, and may return only reviewed discovery/action pairs for effort application or existing-thread follow-up. Activation is additive, so built-in and foreign-extension tools remain active. Successfully enabled tools remain available on the following request. Pi owns active-tool persistence across startup, reload, resume, fork, and tree navigation, including explicit removals. Mode-specific registration defaults apply only when the user/session has not selected tools; explicit `--tools` and `--no-tools` selections are preserved. A normal new session uses the configured defaults.
 
 Deferred tools carry operation-critical safety in their descriptions while detailed sequencing is returned by the loader. The loader keeps universal mutation-scope, dry-run, thread-routing, untrusted-content, card-reference, and out-of-scope deletion guidance visible. Raw `codecks_query` / `codecks_dispatch`, the deprecated `codecks_card_add_block`, and opt-in debug tools require exact or explicit fallback/diagnostic intent rather than broad ordinary searches.
 
 Set `PI_CODECKS_TOOL_LOADING_MODE` to one of:
 
-- `balanced` (default) — loader plus structured get and card search
+- `balanced` (default) — loader plus card get, card search, and resolvable thread listing
 - `loader-only` — only the package loader initially
 - `all-active` — 40-tool initial composition without the loader, with the same safety-hardened active descriptions used after deferred activation
 

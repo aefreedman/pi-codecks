@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows semantic versioning for public package releases.
 
+## Unreleased
+
+### Changed
+
+- List review threads with `codecks_card_list_resolvables` without a loader call in balanced mode. Use `api("codecks")` in Pi codemode to inspect available tools. Review writes still require separate activation.
+
 ## [0.16.3] - 2026-11-02
 
 ### Changed

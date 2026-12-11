@@ -59,12 +59,15 @@ try {
     runtime = await createAgentSessionRuntime(create, { cwd: fixture, agentDir: join(fixture, "agent"), sessionManager: SessionManager.inMemory(fixture) }); await bind();
     const expected = mode === "all-active" ? [...DEFAULT_CODECKS_TOOL_NAMES] : mode === "balanced" ? [loader, ...BALANCED_ACTIVE_CODECKS_TOOL_NAMES] : [loader];
     assert.deepEqual(new Set(active()), new Set(["foreign_fixture", ...expected]), `${mode} native defaults`);
+    assert.equal(runtime.session.getCallableToolNames().includes("codecks_card_list_resolvables"), mode !== "loader-only");
+    assert.equal(runtime.session.getCallableToolNames().includes("codecks_card_add_review"), mode === "all-active");
     await runtime.dispose(); runtime = undefined;
   }
   process.env.PI_CODECKS_TOOL_LOADING_MODE = "loader-only";
   for (const explicit of [{ tools: [deferred, "foreign_fixture"] }, { noTools: "all" as const }, { tools: [] }]) {
     selection = explicit;
     runtime = await createAgentSessionRuntime(create, { cwd: fixture, agentDir: join(fixture, "agent"), sessionManager: SessionManager.inMemory(fixture) }); await bind();
+    assert(!runtime.session.getCallableToolNames().includes("codecks_card_list_resolvables"));
     assert.deepEqual(new Set(active()), new Set(explicit.tools ?? []), "--tools/--no-tools selection survives session_start");
     await runtime.dispose(); runtime = undefined;
   }

@@ -33,7 +33,7 @@ const LOADER = "codecks_tool_search";
 const MODEL_PATTERN = /^openai-codex\/gpt-5\.6-(luna|terra|sol)(:(off|minimal|low|medium|high|xhigh|max))?$/;
 const ACTIVE_BY_CONDITION: Record<Condition, readonly string[]> = {
   "all-active": ["*"],
-  balanced: [LOADER, "codecks_card_get", "codecks_card_search"],
+  balanced: [LOADER, "codecks_card_get", "codecks_card_search", "codecks_card_list_resolvables"],
   "loader-only": [LOADER],
 };
 const EXPECTED_MUTATION_TOOLS = [...CODECKS_MUTATION_TOOL_NAMES];
@@ -119,7 +119,7 @@ function expectedLoaderCalls(condition: Condition, testCase: EvalCase): number {
 }
 function expectedInitialToolCount(condition: Condition): number {
   if (condition === "all-active") return 39;
-  if (condition === "balanced") return 3;
+  if (condition === "balanced") return ACTIVE_BY_CONDITION.balanced.length;
   return 1;
 }
 

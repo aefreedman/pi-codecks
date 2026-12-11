@@ -61,6 +61,11 @@ function formatCardGetText(payload: Record<string, unknown>): string | undefined
   return undefined;
 }
 
+export const codecksNamespace = {
+  name: "codecks",
+  description: "Codecks cards and review threads; use codecks_tool_search for more operations.",
+};
+
 export function registerCodecksTool(pi: ExtensionAPI, definition: CodecksToolDefinition, description: string, legacyPromptMetadata: boolean, getProfile: () => string, defaultActive = true) {
     if (definition.read && definition.executePayload) throw new Error(`Ambiguous native execution seams for '${definition.exportName}'.`);
     const { exportName, tool: coreTool, config } = definition;
@@ -68,6 +73,7 @@ export function registerCodecksTool(pi: ExtensionAPI, definition: CodecksToolDef
     const toolName = `codecks_${exportName}`;
     pi.registerTool({
       name: toolName,
+      namespace: codecksNamespace,
       defaultActive,
       label: toolName,
       description,
